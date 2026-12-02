@@ -22,11 +22,13 @@ The crate is `huc6280` (package `huc6280-rust`).
 
 ## Status
 
-**2026-11-19: built (2026-11-12) from huc6280-python `v0.3.0`; carried to
+**2026-12-02: the reference is huc6280-python `684ec86` (the clean rewrite `6ce348e`
+after its history reset, with tool and document moves since: the core's code is
+`6ce348e`'s, one docstring apart); `scripts/ladder.sh --faults` passes against it
+([docs/status.md](docs/status.md)).** Built (2026-11-12) from huc6280-python `v0.3.0`; carried to
 `v0.4.0` (issue 0005) on 2026-11-13 and to the reference's clean rewrite
-`6ce348e` on 2026-11-19 ([docs/restart.md](docs/restart.md)); all six rungs
-pass against `6ce348e`.**
-Every rung compares this core with the reference, huc6280-python `6ce348e`, which is itself judged
+`6ce348e` on 2026-11-19 ([docs/restart.md](docs/restart.md)).
+Every rung compares this core with the reference, huc6280-python `684ec86`, which is itself judged
 against Hudson's manuals, SingleStepTests, Dormann's test, MAME, Mednafen and
 a VHDL model (its [docs/validation.md](https://github.com/alewman/huc6280-python/blob/main/docs/validation.md)).
 Results (details under "How it is proven"):
@@ -178,7 +180,7 @@ harness that the MAME replay needs.
 
 | What | Version |
 | --- | --- |
-| huc6280-python (the reference) | `6ce348e13c9ef3009bd07e7938c4b48956eeadc6`, the clean rewrite after `v0.4.0` (which pins 6502-python at `2146eba`) |
+| huc6280-python (the reference) | `684ec8630731806fd16e4d4ea289b1d0006aeb0d` (since 2026-12-02): the clean rewrite after `v0.4.0`, `6ce348e`, after the history reset, with 6502-python repinned to `58d6d32` (the same tree as `2146eba`) and tool and document moves |
 | 6502-rust (`sixfiveohtwo`) | `71747eb9036702109fb206eb9fe88174a9dcc989`, the pin a2600-rust uses |
 | Trace schema | version 1 (6502-python `docs/trace-schema.md`), with the reference's `HuC6280Record` |
 | SingleStepTests huc6280 | revision `4ce378e04e243437e6f74dfe76c3cb7c70e45bf1` (MIT; Mesen-generated: a detector, not a judge) |
@@ -231,7 +233,7 @@ fault found and replaced) are in
 ### Reproducing
 
 ```text
-scripts/fetch_huc6280python.sh          # huc6280-python 6ce348e into external/, with a venv
+scripts/fetch_huc6280python.sh          # huc6280-python 684ec86 into external/, with a venv
 scripts/fetch_vectors.sh                # SingleStepTests huc6280 into external/huc6280-sst (185 MB)
 scripts/fetch_dormann.sh                # Dormann's source, where the reference's build looks for it
 scripts/rung1.sh                        # QUICK=1 for the smaller set; JOBS=n parallel scenarios
@@ -241,14 +243,16 @@ scripts/rung4.sh                        # QUICK=1 for the smaller set
 scripts/rung5.sh [TRACES_DIR]           # default ../huc6280-python/tests/mame_traces
 scripts/rung6.sh [CORPUS_DIR]           # after rung3.sh
 cargo test --release                    # the directed tests and the doctests
+scripts/ladder.sh [--faults]            # the gate: fmt, clippy (rustup stable), cargo test,
+                                        # rungs 1-5 (and 6), stopping at the first failure
 ```
 
 What each needs: Rust 1.85 or newer; Python 3 for the scripts (standard
 library only); the reference in a venv (PyPy runs rungs 2, 4 and 5 several
 times faster: `PYTHON=/path/to/pypy3 scripts/fetch_huc6280python.sh`; the
 script's default is the author's PyPy, and it falls back to `python3`); cc65
-2.19 for rung 3 (`reference_dormann.py` also looks under `~/.local/opt`, the
-author's layout). Rung 5's MAME traces are made by the reference's
+2.19 for rung 3 (the reference's build looks in `$CC65_DIR/bin`, default
+`~/.local/opt/cc65-2.19`, then the PATH). Rung 5's MAME traces are made by the reference's
 `scripts/mame_trace.py` from your own ROMs and MAME 0.285, in a checkout of
 huc6280-python beside this one, or anywhere named by `TRACES_DIR`.
 [conformance/README.md](conformance/README.md) describes the lockstep
@@ -256,7 +260,7 @@ scenarios, which `scripts/make_scenarios.py` generates (seeded, so the same
 every time) into `external/`.
 
 CI's rungs job fetches the reference from GitHub, so it fails until
-huc6280-python `6ce348e` is pushed there; until then fetch it
+huc6280-python `684ec86` is pushed there; until then fetch it
 from a local clone (`scripts/fetch_huc6280python.sh "" /path/to/huc6280-python`).
 CI (`.github/workflows/ci.yml`, main and pull requests) runs `cargo fmt
 --check`, `cargo clippy -D warnings` and `cargo test`, and, against the

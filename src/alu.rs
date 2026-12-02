@@ -9,8 +9,10 @@
 //! result table alone:
 //!
 //! - [`DecimalFormula::Mednafen`] (default): the table recorded by running
-//!   Mednafen 1.32.1 (patched for tracing only) as a closed box over every A,
-//!   operand and carry (the reference's `scripts/decimal_tables.py`).
+//!   Mednafen 1.32.1 (patched for tracing only,
+//!   `$EMU_TOOLS_GPL2/tools/mednafen/patches/mednafen-trace.patch`) as a closed
+//!   box over every A, operand and carry (the reference's
+//!   `scripts/decimal_tables.py`).
 //!   OBSERVED, provisional; closed-box measurement (emulator tier, Mednafen
 //!   1.32.1).
 //! - [`DecimalFormula::Mesen`]: the 11,346 decimal ADC/SBC cases of

@@ -6,7 +6,7 @@
 
 Builds the image exactly as the reference's ``scripts/run_dormann.py`` does
 (its ``tests/dormann.py``: ``scripts/dormann_to_ca65.py``, then ca65 and ld65
-from cc65 2.19 under ~/.local/opt or on the PATH) into ``OUT_DIR``, leaves
+from cc65 2.19: ``$CC65_DIR/bin``, default ~/.local/opt/cc65-2.19, or the PATH) into ``OUT_DIR``, leaves
 ``test.bin`` and ``labels.json`` (``start`` and ``success_address``) there for
 ``target/release/dormann``, runs the reference core and prints its result in
 the line format the Rust binary prints. Run it with the reference's

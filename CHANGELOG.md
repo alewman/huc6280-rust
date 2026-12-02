@@ -3,6 +3,10 @@
 
 ## Unreleased
 
+2026-12-02: the reference pin moves to huc6280-python `684ec86` (tool and document moves; the
+core's code unchanged but `_alu.py`'s docstring, carried into `src/alu.rs`). `scripts/ladder.sh`
+is the gate (docs/status.md).
+
 Carries huc6280-python's clean rewrite (`6ce348e`, after `v0.4.0`; local, not yet on
 GitHub): the parts its provenance audit marked rewrite or unclear were replaced there, and the
 Rust functions that transcribed them are replaced here, moved aside unread and transcribed anew
