@@ -1,6 +1,10 @@
 <!-- SPDX-License-Identifier: MIT -->
 # huc6280-rust
 
+> **Lineage:** huc6280-python → **huc6280-rust** (on 6502-rust) → huc6280-rust-fast ·
+> pcengine-rust pins it · fixes start in huc6280-python and flow down by merges ·
+> [family charter](https://github.com/alewman/emulator-lineage/blob/main/docs/charter.md)
+
 A Rust **Hudson Soft HuC6280** CPU core (the processor of the PC Engine, the
 TurboGrafx-16, the SuperGrafx and the CD-ROM systems) transcribed from
 [huc6280-python](https://github.com/alewman/huc6280-python) (built from the
